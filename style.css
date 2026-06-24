@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+}
+
+body{
+background:#0a0f1c;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 60px;
+background:rgba(0,0,0,0.5);
+backdrop-filter:blur(12px);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav h1{
+color:#d4af37;
+letter-spacing:2px;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav ul li a{
+color:#fff;
+text-decoration:none;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#d4af37;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+background:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb') center/cover no-repeat;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.hero h2{
+font-size:65px;
+color:#fff;
+animation:fadeUp 1s ease;
+}
+
+.hero p{
+color:#d4af37;
+margin-top:10px;
+letter-spacing:2px;
+}
+
+.btn{
+margin-top:20px;
+padding:14px 30px;
+border:none;
+background:#d4af37;
+color:#000;
+border-radius:30px;
+font-weight:700;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 25px #d4af37;
+}
+
+/* SECTION */
+.section{
+padding:90px 60px;
+}
+
+.title{
+text-align:center;
+font-size:36px;
+color:#d4af37;
+margin-bottom:40px;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:15px;
+overflow:hidden;
+transform:translateY(40px);
+opacity:0;
+transition:0.6s;
+}
+
+.card.show{
+transform:translateY(0);
+opacity:1;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+/* SERVICES */
+.service{
+text-align:center;
+padding:20px;
+}
+
+/* BOOKING */
+form{
+max-width:600px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input{
+padding:12px;
+border:none;
+border-radius:8px;
+background:#111;
+color:#fff;
+}
+
+footer{
+text-align:center;
+padding:25px;
+background:#000;
+color:#888;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.hero h2{font-size:35px;}
+nav{padding:15px 20px;}
+.section{padding:60px 20px;}
+}
